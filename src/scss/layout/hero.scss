@@ -69,6 +69,92 @@
   // ==========================================
   // КОНТЕНТ (поверх фона)
   // ==========================================
+  // --- Выезжающее меню по центру с зеленым блюром ---
+  &__nav {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -60%);
+    opacity: 0;
+    pointer-events: none;
+    width: calc(100% - 90px);
+    padding: 120px 20px 80px;
+    background-color: rgba(57, 255, 20, .6);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    will-change: backdrop-filter;
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.6),
+      inset 0 0 30px rgba(57, 255, 20, 0.1);
+    z-index: 90;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+
+    &.is-active {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    &-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    &-item {
+      margin: 32px 0;
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 0.4s ease,
+        transform 0.4s ease;
+    }
+
+    &.is-active &-item {
+      opacity: 1;
+      transform: translateY(0);
+      &:nth-child(1) {
+        transition-delay: 0.1s;
+      }
+      &:nth-child(2) {
+        transition-delay: 0.2s;
+      }
+      &:nth-child(3) {
+        transition-delay: 0.3s;
+      }
+      &:nth-child(4) {
+        transition-delay: 0.4s;
+      }
+      &:nth-child(5) {
+        transition-delay: 0.5s;
+      }
+      &:nth-child(6) {
+        transition-delay: 0.6s;
+      }
+    }
+
+    &-link {
+      font-family: var(--font-family-base);
+      font-size: clamp(20px, 5vw, 40px);
+      font-weight: 500;
+      color: var(--theme-text);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      display: inline-block;
+      position: relative;
+
+      &:hover {
+        color: var(--button-color);
+        text-shadow: 0 0 15px rgba(57, 255, 20, 0.6);
+        transform: scale(1.05);
+      }
+    }
+  }
+
   &__container {
     position: relative;
     z-index: 1;
@@ -82,7 +168,7 @@
     flex-direction: column;
     // ЗАПЛАТКА ЧТОБЫ НЕ УРОДЛИВО СМОТРЕЛСЯ ПЕРВЫЙ ЭКРАН
     // надо работать с отступами контента во всем hero
-    justify-content: space-around;
+    justify-content: space-between;
 
     @media (min-width: 768px) {
       padding: 0;
@@ -134,6 +220,7 @@
       }
 
       .theme-toggle {
+        align-self: flex-end;
         order: 2;
 
         :root[data-theme='dark'] & {
@@ -187,14 +274,11 @@
       }
 
       .social {
-        order: 6;
+        align-self: flex-start;
+        // order: 6;
         margin-bottom: 60px;
         gap: 48px;
-
-        :root[data-theme='dark'] & {
-          order: 2;
-          align-self: flex-end;
-        }
+        order: 2;
 
         @media (min-width: 1024px) {
           order: 3;
@@ -397,92 +481,6 @@
       }
       .hero__menu-line:nth-child(3) {
         transform: translateY(-12.5px) rotate(-45deg);
-      }
-    }
-  }
-
-  // --- Выезжающее меню по центру с зеленым блюром ---
-  &__nav {
-    position: fixed;
-    top: 0;
-    left: 50%;
-    transform: translate(-50%, -60%);
-    opacity: 0;
-    pointer-events: none;
-    width: calc(100% - 90px);
-    padding: 120px 20px 80px;
-    background-color: rgba(57, 255, 20, .6);
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
-    will-change: backdrop-filter;
-    box-shadow:
-      0 20px 50px rgba(0, 0, 0, 0.6),
-      inset 0 0 30px rgba(57, 255, 20, 0.1);
-    z-index: 90;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    display: flex;
-    align-items: center;
-
-    &.is-active {
-      transform: translate(-50%, 0);
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    &-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    &-item {
-      margin: 32px 0;
-      opacity: 0;
-      transform: translateY(20px);
-      transition:
-        opacity 0.4s ease,
-        transform 0.4s ease;
-    }
-
-    &.is-active &-item {
-      opacity: 1;
-      transform: translateY(0);
-      &:nth-child(1) {
-        transition-delay: 0.1s;
-      }
-      &:nth-child(2) {
-        transition-delay: 0.2s;
-      }
-      &:nth-child(3) {
-        transition-delay: 0.3s;
-      }
-      &:nth-child(4) {
-        transition-delay: 0.4s;
-      }
-      &:nth-child(5) {
-        transition-delay: 0.5s;
-      }
-      &:nth-child(6) {
-        transition-delay: 0.6s;
-      }
-    }
-
-    &-link {
-      font-family: var(--font-family-base);
-      font-size: clamp(20px, 5vw, 40px);
-      font-weight: 500;
-      color: var(--theme-text);
-      text-decoration: none;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      transition: all 0.3s ease;
-      display: inline-block;
-      position: relative;
-
-      &:hover {
-        color: var(--button-color);
-        text-shadow: 0 0 15px rgba(57, 255, 20, 0.6);
-        transform: scale(1.05);
       }
     }
   }
