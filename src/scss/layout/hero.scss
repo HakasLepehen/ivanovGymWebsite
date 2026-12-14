@@ -1,8 +1,9 @@
-@use '../abstracts/mixins' as mixins;
+@use "../abstracts/mixins" as mixins;
 
 .hero {
-  height: 100vh;
-  width: 100%;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
   position: relative;
   color: var(--theme-text);
   background-color: var(--theme-background);
@@ -11,7 +12,7 @@
   // ФОНОВАЯ КАРТИНКА
   // ==========================================
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     bottom: 0;
     right: 0;
@@ -19,16 +20,8 @@
     height: 100vh;
     z-index: 0;
 
-    @media (min-width: 768px) {
-      // height: calc(100vh - 136px);
-      // top: 0;
-    }
-
     // Светлая тема (по умолчанию)
-    background-image: image-set(
-      url('/src/assets/bg_hero_light.jpg') 1x,
-      url('/src/assets/bg_hero_light@2x.jpg') 2x
-    );
+    background-image: image-set(url("/src/assets/bg_hero_light.jpg") 1x, url("/src/assets/bg_hero_light@2x.jpg") 2x);
     background-position: bottom;
     background-size: auto 100%;
     background-repeat: no-repeat;
@@ -41,27 +34,52 @@
       background-position: center right;
       background-size: auto 100%;
       background-image:
-        image-set(
-          url('/src/assets/bg_hero_light.jpg') 1x,
-          url('/src/assets/bg_hero_light@2x.jpg') 2x
-        ),
+        image-set(url("/src/assets/bg_hero_light.jpg") 1x, url("/src/assets/bg_hero_light@2x.jpg") 2x),
         linear-gradient(to right, #f1f1f1 0%, #f1f1f1 100%);
     }
 
     // Темная тема
-    :root[data-theme='dark'] & {
+    :root[data-theme="dark"] & {
       background-image: image-set(
-        url('/src/assets/bg_hero_dark_mobile.jpg') 1x,
-        url('/src/assets/bg_hero_dark_mobile@2x.jpg') 2x
+        url("/src/assets/bg_hero_dark_mobile.jpg") 1x,
+        url("/src/assets/bg_hero_dark_mobile@2x.jpg") 2x
       );
       background-position: center;
       background-size: cover;
 
       @media (min-width: 768px) {
         background-image: image-set(
-          url('/src/assets/bg_hero_dark_table.jpg') 1x,
-          url('/src/assets/bg_hero_dark_table@2x.jpg') 2x
+          url("/src/assets/bg_hero_dark_table.jpg") 1x,
+          url("/src/assets/bg_hero_dark_table@2x.jpg") 2x
         );
+      }
+    }
+  }
+
+  .hero__wrapper {
+    padding: 20px 40px;
+    flex: 0;
+
+    & .social {
+      gap: 48px;
+      z-index: 0;
+
+      @media (min-width: 1024px) {
+        order: 3;
+        flex-direction: column;
+        position: absolute;
+        top: 263px;
+        right: 0;
+
+        border-radius: 12px 0 0 12px;
+        border: 1px solid transparent;
+        border-right: 0;
+        padding: 34px 24px;
+        gap: 48px;
+
+        background:
+          linear-gradient(var(--social-bg-color), var(--social-bg-color)) padding-box,
+          linear-gradient(87.83deg, rgba(57, 255, 20, 0.8) 0.79%, rgba(255, 255, 255, 0.8) 38.94%) border-box;
       }
     }
   }
@@ -79,7 +97,7 @@
     pointer-events: none;
     width: calc(100% - 90px);
     padding: 120px 20px 80px;
-    background-color: rgba(57, 255, 20, .6);
+    background-color: rgba(57, 255, 20, 0.6);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
     will-change: backdrop-filter;
@@ -156,6 +174,7 @@
   }
 
   &__container {
+    flex: 1;
     position: relative;
     z-index: 1;
 
@@ -174,9 +193,9 @@
       padding: 0;
       @include mixins.section-container;
 
-      .hero__wrapper {
-        display: contents;
-      }
+      // .hero__wrapper {
+      //   display: contents;
+      // }
 
       .hero__nav {
         order: 1;
@@ -220,16 +239,8 @@
       }
 
       .theme-toggle {
+        top: 210px;
         align-self: flex-end;
-        order: 2;
-
-        :root[data-theme='dark'] & {
-          margin-top: -177px;
-
-          @media (min-width: 1024px) {
-            margin-top: 0;
-          }
-        }
       }
 
       .hero__title {
@@ -237,7 +248,7 @@
         margin-top: 0;
         margin-left: 40px;
 
-        :root[data-theme='dark'] & {
+        :root[data-theme="dark"] & {
           margin-left: 0;
           margin-top: 130px;
         }
@@ -261,7 +272,7 @@
         margin-left: 40px;
         padding: 28px 0;
 
-        :root[data-theme='dark'] & {
+        :root[data-theme="dark"] & {
           margin-left: 0;
           margin-top: 0;
           // margin-bottom: 40px;
@@ -270,38 +281,6 @@
 
         @media (min-width: 1024px) {
           margin: 0;
-        }
-      }
-
-      .social {
-        align-self: flex-start;
-        // order: 6;
-        margin-bottom: 60px;
-        gap: 48px;
-        order: 2;
-
-        @media (min-width: 1024px) {
-          order: 3;
-          flex-direction: column;
-          position: absolute;
-          top: 263px;
-          right: 0;
-
-          border-radius: 12px 0 0 12px;
-          border: 1px solid transparent;
-          border-right: 0;
-          padding: 34px 24px;
-          gap: 48px;
-
-          background:
-            linear-gradient(var(--social-bg-color), var(--social-bg-color))
-              padding-box,
-            linear-gradient(
-                87.83deg,
-                rgba(57, 255, 20, 0.8) 0.79%,
-                rgba(255, 255, 255, 0.8) 38.94%
-              )
-              border-box;
         }
       }
 
@@ -323,7 +302,7 @@
     margin-top: 93px;
 
     // Темная тема
-    :root[data-theme='dark'] & {
+    :root[data-theme="dark"] & {
       margin-top: 0;
       background: none;
       color: var(--theme-text);
@@ -349,12 +328,7 @@
 
     @media (min-width: 768px) {
       font-size: 80px;
-      background: linear-gradient(
-        69.83deg,
-        #000000 20.92%,
-        #28b80d 54%,
-        #21d300 70.98%
-      );
+      background: linear-gradient(69.83deg, #000000 20.92%, #28b80d 54%, #21d300 70.98%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -403,7 +377,7 @@
 
     // Планшет
     @media (min-width: 768px) and (max-width: 1023px) {
-      :root[data-theme='dark'] & {
+      :root[data-theme="dark"] & {
         display: block;
         max-width: 600px;
         margin: 0 auto;
@@ -441,7 +415,7 @@
     }
 
     @media (min-width: 768px) and (max-width: 1023px) {
-      :root[data-theme='dark'] & {
+      :root[data-theme="dark"] & {
         align-self: center;
         margin-top: 32px;
       }
