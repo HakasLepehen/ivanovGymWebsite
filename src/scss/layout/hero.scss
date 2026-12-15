@@ -56,12 +56,20 @@
     }
   }
 
+  .theme-toggle {
+    @media (min-width: 768px) {
+      position: absolute;
+      top: 130px;
+      left: unset;
+      right: 40px;
+    }
+  }
+
   .hero__wrapper {
     padding: 20px 40px;
     flex: 0;
 
     & .social {
-      gap: 48px;
       z-index: 0;
 
       @media (min-width: 1024px) {
@@ -82,6 +90,47 @@
           linear-gradient(87.83deg, rgba(57, 255, 20, 0.8) 0.79%, rgba(255, 255, 255, 0.8) 38.94%) border-box;
       }
     }
+
+    // --- Кнопка меню (Гамбургер) ---
+    & .hero__menu {
+      position: relative;
+      width: 35px;
+      height: 29px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0;
+
+      &-line {
+        display: block;
+        width: 100%;
+        height: 6px;
+        background-color: var(--theme-text);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        transform-origin: center;
+      }
+
+      &.is-active {
+        .hero__menu-line:nth-child(1) {
+          transform: translateY(11px) rotate(45deg);
+        }
+        .hero__menu-line:nth-child(2) {
+          opacity: 0;
+          transform: scaleX(0);
+        }
+        .hero__menu-line:nth-child(3) {
+          transform: translateY(-12.5px) rotate(-45deg);
+        }
+      }
+
+      @media (min-width: 768px) {
+        display: none;
+      }
+    }
   }
 
   // ==========================================
@@ -97,7 +146,7 @@
     pointer-events: none;
     width: calc(100% - 40px);
     padding: 120px 20px 80px;
-    background: linear-gradient( rgba(8, 55, 0, .68));
+    background: linear-gradient(rgba(8, 55, 0, 0.68));
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
     will-change: backdrop-filter;
@@ -110,7 +159,7 @@
     align-items: center;
 
     :root[data-theme="light"] & {
-      background: linear-gradient( rgba(155, 255, 136, .6));
+      background: linear-gradient(rgba(155, 255, 136, 0.6));
     }
 
     &.is-active {
@@ -187,6 +236,7 @@
     position: relative;
 
     padding: 20px 40px 40px;
+    @include mixins.section-container;
     z-index: 1;
 
     &__title {
@@ -220,9 +270,6 @@
     }
 
     @media (min-width: 768px) {
-      padding: 0;
-      @include mixins.section-container;
-
       // .hero__wrapper {
       //   display: contents;
       // }
@@ -247,6 +294,7 @@
           display: flex;
           justify-content: space-between;
           gap: 32px;
+          gap: 48px;
         }
 
         &-item {
@@ -266,11 +314,6 @@
             transform: none;
           }
         }
-      }
-
-      .theme-toggle {
-        top: 210px;
-        align-self: flex-end;
       }
 
       .hero__title {
@@ -312,10 +355,6 @@
         @media (min-width: 1024px) {
           margin: 0;
         }
-      }
-
-      .hero__menu {
-        display: none;
       }
     }
   }
@@ -439,43 +478,6 @@
       margin-top: 0;
       max-width: 558px;
       flex-shrink: 0; // Чтобы текст не сжимался
-    }
-  }
-
-  // --- Кнопка меню (Гамбургер) ---
-  &__menu {
-    position: relative;
-    width: 35px;
-    height: 29px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    z-index: 100;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 0;
-
-    &-line {
-      display: block;
-      width: 100%;
-      height: 6px;
-      background-color: var(--theme-text);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      transform-origin: center;
-    }
-
-    &.is-active {
-      .hero__menu-line:nth-child(1) {
-        transform: translateY(11px) rotate(45deg);
-      }
-      .hero__menu-line:nth-child(2) {
-        opacity: 0;
-        transform: scaleX(0);
-      }
-      .hero__menu-line:nth-child(3) {
-        transform: translateY(-12.5px) rotate(-45deg);
-      }
     }
   }
 }
