@@ -1,7 +1,7 @@
 // Миксин для стандартных боковых отступов секций
 @mixin section-container {
   // 1. Мобильные устройства (по умолчанию)
-  padding: 0 40px;
+  padding: 0 20px;
 
   // 2. Планшеты (768px – 1023px)
   @media (min-width: 768px) and (max-width: 1023px) {
